@@ -1,1 +1,134 @@
+# UI Configuration for Deer Habitat Simulator
+# Defines interface layout, styling, and behavior parameters
 
+app_config:
+  title: "White-Tailed Deer Habitat Simulator"
+  subtitle: "Population dynamics modeling for wildlife management"
+  version: "2.0.0"
+  author: "Wildlife Management Research"
+  
+layout:
+  sidebar_width: 400
+  main_panel_width: 800
+  chart_height: 400
+  table_height: 300
+  
+styling:
+  theme: "light"  # Options: light, dark, auto
+  primary_color: "#2E8B57"  # Forest green
+  secondary_color: "#8FBC8F"  # Light green
+  accent_color: "#CD853F"  # Sandy brown
+  warning_color: "#FF6347"  # Tomato red
+  success_color: "#32CD32"  # Lime green
+  
+pages:
+  habitat_setup:
+    enabled: true
+    order: 1
+    title: "Habitat Configuration"
+    icon: "🗺️"
+    description: "Upload and configure habitat parcels"
+    
+  population_init:
+    enabled: true
+    order: 2
+    title: "Population Setup"
+    icon: "🦌"
+    description: "Initialize deer population parameters"
+    
+  simulation_control:
+    enabled: true
+    order: 3
+    title: "Simulation Control"
+    icon: "⚡"
+    description: "Run and control simulation"
+    
+  results_analysis:
+    enabled: true
+    order: 4
+    title: "Results Analysis"
+    icon: "📊"
+    description: "Analyze simulation results"
+    
+  scenario_comparison:
+    enabled: true
+    order: 5
+    title: "Scenario Comparison"
+    icon: "🔄"
+    description: "Compare management scenarios"
+
+components:
+  file_uploader:
+    max_file_size_mb: 50
+    allowed_extensions: [".shp", ".csv", ".geojson", ".kml"]
+    drag_drop: true
+    multiple_files: true
+    
+  map_viewer:
+    default_zoom: 12
+    center_lat: 43.8554
+    center_lon: -91.5312  # Fond du Lac, Wisconsin
+    tile_layer: "OpenStreetMap"
+    show_scale: true
+    show_coordinates: true
+    
+  parameter_controls:
+    validation_on_change: true
+    show_tooltips: true
+    group_by_category: true
+    collapsible_sections: true
+    
+  plots:
+    default_renderer: "plotly"
+    interactive: true
+    show_toolbar: true
+    export_formats: ["png", "pdf", "svg", "html"]
+    
+  tables:
+    page_size: 50
+    searchable: true
+    sortable: true
+    exportable: true
+    show_row_numbers: true
+
+validation:
+  real_time: true
+  show_warnings: true
+  block_on_errors: true
+  highlight_invalid: true
+  
+notifications:
+  show_success: true
+  show_warnings: true
+  show_errors: true
+  auto_dismiss_success: 5000  # milliseconds
+  auto_dismiss_warnings: 7000
+  persist_errors: true
+  
+help:
+  show_tooltips: true
+  show_help_panels: true
+  show_examples: true
+  link_to_docs: true
+  
+export:
+  default_format: "csv"
+  include_metadata: true
+  timestamp_files: true
+  
+accessibility:
+  high_contrast_mode: false
+  keyboard_navigation: true
+  screen_reader_support: true
+  font_scaling: 1.0
+  
+performance:
+  lazy_loading: true
+  cache_results: true
+  max_history_length: 1000
+  compression: true
+
+debugging:
+  show_debug_info: false
+  log_user_actions: false
+  performance_monitoring: false
