@@ -1,1 +1,78 @@
+# Deer Habitat Simulation Parameters
 
+# Time Configuration
+simulation:
+  start_year: 2024
+  end_year: 2034
+  time_step_months: 1
+  output_frequency: 12  # Record data every N months
+  random_seed: null  # Set to integer for reproducible results
+
+# Population Parameters
+population:
+  initial_size: 100
+  max_age: 12  # Maximum age in years
+  maturity_age: 2  # Age of sexual maturity
+  breeding_season_start: 10  # October (month)
+  breeding_season_end: 12   # December (month)
+  gestation_period: 7  # months
+  litter_size_mean: 1.8
+  litter_size_std: 0.4
+  sex_ratio: 0.5  # Proportion of males at birth
+
+# Habitat Configuration
+habitat:
+  carrying_capacity_multiplier: 1.0
+  habitat_degradation_rate: 0.001  # Annual rate
+  seasonal_capacity_variation: 0.2  # ±20% seasonal variation
+  edge_effect_distance: 100  # meters
+  minimum_patch_size: 10  # hectares for viable habitat
+
+# Mortality Parameters
+mortality:
+  # Base annual mortality rates by age/sex group
+  juvenile_male: 0.25
+  juvenile_female: 0.20
+  adult_male: 0.15
+  adult_female: 0.12
+  senior_male: 0.30
+  senior_female: 0.25
+  
+  # External mortality factors
+  hunting_pressure: 0.1
+  disease_probability: 0.02
+  predation_rate: 0.03
+  vehicle_mortality: 0.05
+  
+  # Seasonal multipliers
+  seasonal_mortality:
+    spring: 0.8
+    summer: 0.7
+    fall: 1.0
+    winter: 1.5
+
+# Genetic Parameters
+genetics:
+  initial_diversity: 0.8
+  mutation_rate: 0.001
+  inbreeding_threshold: 0.1
+  diversity_threshold: 0.7  # Warning level
+  bottleneck_size: 20  # Population size that triggers genetic concerns
+
+# Environmental Stressors
+environment:
+  climate_change_rate: 0.01  # Annual temperature increase (°C)
+  habitat_fragmentation_rate: 0.005  # Annual habitat loss rate
+  human_development_pressure: 0.02  # Rate of habitat conversion
+
+# Validation Parameters
+validation:
+  target_density_per_km2: 8.0  # Target deer density for validation
+  acceptable_variance: 0.3  # ±30% acceptable variance from target
+  
+# Output Configuration
+output:
+  save_individual_data: false
+  save_spatial_data: true
+  compression: true
+  file_format: "csv"  # Options: csv, parquet, hdf5
