@@ -347,4 +347,53 @@ class GeneticSystem:
 
 # Example usage and testing
 if __name__ == "__main__":
-    logging.
+    logging.basicConfig(level=logging.INFO)
+    
+    # Create genetic system
+    genetics = GeneticSystem()
+    
+    # Create some founder individuals
+    founder1 = genetics.create_genetic_profile("deer_001")
+    founder2 = genetics.create_genetic_profile("deer_002")
+    
+    print("Founder 1 breeding values:")
+    for trait in ['body_weight', 'antler_score', 'survival_adaptation']:
+        bv = genetics.calculate_breeding_value("deer_001", trait)
+        phenotype = genetics.calculate_phenotype("deer_001", trait)
+        print(f"  {trait}: BV = {bv:.2f}, Phenotype = {phenotype:.2f}")
+    
+    print("\nFounder 2 breeding values:")
+    for trait in ['body_weight', 'antler_score', 'survival_adaptation']:
+        bv = genetics.calculate_breeding_value("deer_002", trait)
+        phenotype = genetics.calculate_phenotype("deer_002", trait)
+        print(f"  {trait}: BV = {bv:.2f}, Phenotype = {phenotype:.2f}")
+    
+    # Create offspring
+    offspring = genetics.create_genetic_profile("deer_003", founder1, founder2)
+    
+    print("\nOffspring breeding values:")
+    for trait in ['body_weight', 'antler_score', 'survival_adaptation']:
+        bv = genetics.calculate_breeding_value("deer_003", trait)
+        phenotype = genetics.calculate_phenotype("deer_003", trait, 
+                                                {'habitat_quality': 0.8})
+        print(f"  {trait}: BV = {bv:.2f}, Phenotype = {phenotype:.2f}")
+    
+    # Population genetic summary
+    print("\nPopulation genetic summary:")
+    summary = genetics.get_population_genetic_summary()
+    for trait, stats in summary.items():
+        if isinstance(stats, dict):
+            print(f"  {trait}: Mean = {stats['genetic_mean']:.2f}, "
+                  f"Std = {stats['genetic_std']:.2f}")
+    
+    # Selection response prediction
+    print("\nPredicted selection response for body weight:")
+    response = genetics.simulate_selection_response('body_weight', 
+                                                   selection_intensity=1.5, 
+                                                   generations=5)
+    for gen, resp in enumerate(response, 1):
+        print(f"  Generation {gen}: +{resp:.2f} kg")
+    
+    # Export data
+    genetics.export_genetics_data("test_genetics.json")
+    print("\nGenetic data exported successfully!")
